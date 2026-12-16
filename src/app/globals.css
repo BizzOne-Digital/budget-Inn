@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #d00000;
+  --color-brand-deep: #ad0000;
+  --color-gold: #ffd400;
+  --color-gold-deep: #f0c400;
+  --color-ink: #181818;
+  --color-mist: #f8f8f8;
+  --color-slate: #606060;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
+
+  --radius-brand: 0.5rem;
+  --shadow-card: 0 2px 4px rgb(24 24 24 / 0.06), 0 10px 24px -8px rgb(24 24 24 / 0.16);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+  }
+
+  p {
+    @apply text-pretty;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  /* Two-tone ring stays visible on white, red, yellow, charcoal and photos. */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px #fff;
+  }
+
+  dialog {
+    margin: 0;
+    max-width: none;
+    max-height: none;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+}
+
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-space {
+  padding-block: 4rem;
+
+  @media (width >= 64rem) {
+    padding-block: 6rem;
+  }
+}
+
+/* Hero entrance: transform only on the text, so the headline paints immediately. */
+@keyframes rise {
+  from {
+    transform: translateY(1.25rem);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+}
+
+/* Mobile navigation drawer: slides in and out, including while the dialog closes. */
+.drawer {
+  transform: translateX(100%);
+  transition:
+    transform 0.3s var(--ease-out-soft),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+.drawer::backdrop {
+  background: rgb(24 24 24 / 0);
+  transition:
+    background-color 0.3s,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+
+.drawer[open] {
+  transform: none;
+}
+
+.drawer[open]::backdrop {
+  background: rgb(24 24 24 / 0.65);
+}
+
+@starting-style {
+  .drawer[open] {
+    transform: translateX(100%);
+  }
+
+  .drawer[open]::backdrop {
+    background: rgb(24 24 24 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

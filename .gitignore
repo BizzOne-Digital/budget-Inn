@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.DS_Store
+npm-debug.log*
+
+# Secrets: only the empty template is committed
+.env*
+!.env.example
+
+# Source photo archives
+*.zip
