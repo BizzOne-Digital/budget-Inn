@@ -1,81 +1,83 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Barlow, Caveat, Sriracha } from "next/font/google";
 import type { ReactNode } from "react";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { MobileCallButton } from "@/components/layout/MobileCallButton";
-import { MotionProvider } from "@/components/shared/MotionProvider";
-import { business } from "@/data/business";
+import { motel } from "@/data/motel";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  display: "swap",
-});
+const hand = Sriracha({ weight: "400", subsets: ["latin"], variable: "--font-hand" });
+const script = Caveat({ weight: "700", subsets: ["latin"], variable: "--font-script" });
+const sans = Barlow({ weight: ["400", "600"], subsets: ["latin"], variable: "--font-sans" });
 
-// Rebuild static pages daily so the footer year stays current without a deploy.
-export const revalidate = 86400;
+const title = "Budget Inn | Motel in Waynesboro, Virginia | 540-942-9551";
+const description =
+  "Budget Inn, 2240 West Main Street, Waynesboro, VA 22980. Office-lobby open 24/7, complimentary high speed Wi-Fi, parking in front of room, pets welcome with charges. Call 540-942-9551.";
+const socialImage = {
+  url: "/images/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "The Budget Inn sign on West Main Street at dusk",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: business.name, template: `%s | ${business.name}` },
-  applicationName: business.name,
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: motel.name,
+    title,
+    description,
+    images: [socialImage],
+  },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
 
-export const viewport: Viewport = { themeColor: "#D00000" };
+export const viewport: Viewport = { themeColor: "#8E0B24" };
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Motel",
-  "@id": `${siteUrl}/#motel`,
-  name: business.name,
+  name: motel.name,
   url: siteUrl,
-  description: "Motel in Waynesboro, Virginia offering daily and weekly stays.",
-  telephone: business.phoneE164,
-  email: business.email,
-  logo: `${siteUrl}/images/logo/budget-inn-logo.webp`,
+  image: `${siteUrl}${socialImage.url}`,
+  logo: `${siteUrl}/images/budget-inn-logo.svg`,
+  telephone: motel.phoneE164,
   address: {
     "@type": "PostalAddress",
-    addressLocality: business.city,
-    addressRegion: business.regionCode,
-    addressCountry: business.countryCode,
+    streetAddress: motel.street,
+    addressLocality: motel.city,
+    addressRegion: motel.region,
+    postalCode: motel.postalCode,
+    addressCountry: "US",
   },
+  geo: { "@type": "GeoCoordinates", latitude: motel.latitude, longitude: motel.longitude },
+  petsAllowed: true,
+  amenityFeature: [
+    "Office-lobby open 24/7",
+    "Complimentary high speed Wi-Fi",
+    "Parking in front of room",
+    "Air conditioning",
+    "Heater",
+    "Television",
+    "Refrigerator",
+    "Microwave",
+  ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en-US"
-      data-scroll-behavior="smooth"
-      className={`${inter.variable} ${montserrat.variable}`}
-    >
+    <html lang="en-US" className={`${hand.variable} ${script.variable} ${sans.variable}`}>
       <body>
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
-        <a
-          href="#main"
-          className="sr-only z-50 bg-gold px-5 py-3 font-bold text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-        >
-          Skip to main content
-        </a>
-        <MotionProvider>
-          <Header />
-          <main id="main" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <Footer />
-          <MobileCallButton />
-        </MotionProvider>
+        {children}
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ export function withinLimit(key: string, { max, windowMs }: { max: number; windo
   return counter.count <= max;
 }
 
-/** Forgets a key, so an inquiry that failed to send can be sent again. */
+/** Forgets a key, so a review that failed to send can be sent again. */
 export function clearLimit(key: string) {
   counters.delete(key);
 }
