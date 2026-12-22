@@ -5,11 +5,11 @@
  */
 :root {
   --table: #f3ebc8;
-  --board: #ff6347;
-  --board-dark: #e8452b;
+  --board: #d3212a;
+  --board-dark: #a61319;
   --paper: #fdfdfe;
-  --red: #e23d1f; /* Tomato red, a shade deeper than #ff6347 so text stays readable. */
-  --tomato: #ff6347;
+  --red: #c0161e; /* The red painted on the motel steps. */
+  --tomato: #d3212a;
   --blue: #4a7a26; /* Pistachio green, deep enough for text. */
   --pista: #93c572;
   --ink: #1b2036;
@@ -225,7 +225,7 @@ button {
 .address address {
   margin-top: 0.4rem;
   color: var(--red);
-  font: 400 1.75rem/1.1 var(--script);
+  font: 600 1.75rem/1.1 var(--script);
 }
 
 .address address span,
@@ -856,7 +856,7 @@ dialog {
 }
 
 .review-dialog::backdrop {
-  background: rgb(80 20 10 / 0.72);
+  background: rgb(70 6 10 / 0.72);
 }
 
 .review-dialog form {
