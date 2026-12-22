@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Caveat, Sriracha } from "next/font/google";
+import { Barlow, Sriracha, UnifrakturMaguntia } from "next/font/google";
 import type { ReactNode } from "react";
 import { motel } from "@/data/motel";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const hand = Sriracha({ weight: "400", subsets: ["latin"], variable: "--font-hand" });
-const script = Caveat({ weight: "700", subsets: ["latin"], variable: "--font-script" });
+const script = UnifrakturMaguntia({ weight: "400", subsets: ["latin"], variable: "--font-script" });
 const sans = Barlow({ weight: ["400", "600"], subsets: ["latin"], variable: "--font-sans" });
 
 const title = "Budget Inn | Motel in Waynesboro, Virginia | 540-942-9551";
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
 
-export const viewport: Viewport = { themeColor: "#8E0B24" };
+export const viewport: Viewport = { themeColor: "#FF6347" };
 
 const structuredData = {
   "@context": "https://schema.org",

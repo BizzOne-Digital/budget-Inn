@@ -5,17 +5,19 @@
  */
 :root {
   --table: #f3ebc8;
-  --board: #8e0b24;
-  --board-dark: #6f061a;
+  --board: #ff6347;
+  --board-dark: #e8452b;
   --paper: #fdfdfe;
-  --red: #b8132f;
-  --blue: #22318f;
+  --red: #e23d1f; /* Tomato red, a shade deeper than #ff6347 so text stays readable. */
+  --tomato: #ff6347;
+  --blue: #4a7a26; /* Pistachio green, deep enough for text. */
+  --pista: #93c572;
   --ink: #1b2036;
   --line: 0.25rem;
   --margin: 1.25rem;
   --pad: 1.45rem;
   --hand: var(--font-hand), "Segoe Print", "Bradley Hand", cursive;
-  --script: var(--font-script), "Segoe Script", "Bradley Hand", cursive;
+  --script: var(--font-script), "Old English Text MT", serif;
   --sans: var(--font-sans), system-ui, sans-serif;
 }
 
@@ -94,8 +96,8 @@ button {
   min-height: 2.75rem;
   padding: 0 1.1rem;
   border-radius: 0.25rem;
-  background: var(--blue);
-  color: #fff;
+  background: var(--pista);
+  color: #1d3310;
   font: 600 1.06rem/1 var(--sans);
   text-decoration: none;
   white-space: nowrap;
@@ -103,7 +105,7 @@ button {
 }
 
 .btn:hover {
-  background: #17226b;
+  background: #7fb35c;
 }
 
 .btn:disabled {
@@ -140,10 +142,10 @@ button {
   gap: var(--line);
   min-width: 0;
   min-height: 0;
-  border: var(--line) solid var(--red);
-  outline: 0.2rem solid var(--red);
+  border: var(--line) solid var(--tomato);
+  outline: 0.2rem solid var(--tomato);
   outline-offset: 0.25rem;
-  background: var(--red);
+  background: var(--tomato);
 }
 
 .cell {
@@ -223,7 +225,7 @@ button {
 .address address {
   margin-top: 0.4rem;
   color: var(--red);
-  font: 700 1.95rem/1 var(--script);
+  font: 400 1.75rem/1.1 var(--script);
 }
 
 .address address span,
@@ -244,7 +246,7 @@ button {
 
 .map {
   position: relative;
-  border-left: 2px solid var(--blue);
+  border-left: 2px solid var(--pista);
   background: #e9edf3;
 }
 
@@ -277,7 +279,7 @@ button {
   border-top: 2px solid var(--red);
   box-shadow:
     inset 0 2px 0 var(--paper),
-    inset 0 4px 0 var(--blue);
+    inset 0 4px 0 var(--pista);
 }
 
 .amenities li {
@@ -379,7 +381,7 @@ button {
   gap: 1.1rem;
   margin-top: calc(var(--line) * -1);
   padding: 0.6rem var(--pad);
-  border-top: var(--line) solid var(--blue);
+  border-top: var(--line) solid var(--pista);
 }
 
 .review > h2 {
@@ -501,7 +503,7 @@ button {
 
   .address address {
     margin-top: 0.2rem;
-    font-size: 1.25rem;
+    font-size: 1.1rem;
   }
 
   .gps {
@@ -517,7 +519,7 @@ button {
   }
 
   .map {
-    border-top: 2px solid var(--blue);
+    border-top: 2px solid var(--pista);
     border-left: 0;
   }
 
@@ -630,7 +632,7 @@ button {
 
   .address address {
     margin-top: 0.1rem;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
   }
 
   .gps {
@@ -854,7 +856,7 @@ dialog {
 }
 
 .review-dialog::backdrop {
-  background: rgb(60 4 18 / 0.72);
+  background: rgb(80 20 10 / 0.72);
 }
 
 .review-dialog form {
